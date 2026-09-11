@@ -7,6 +7,9 @@ auto_switch = false
 [ui.toast]
 delivery = "system"
 
+[ui]
+prompt_new_tab_name = false
+
 [[keys.command]]
 key = "prefix+up"
 type = "plugin_action"

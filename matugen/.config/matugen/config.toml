@@ -118,3 +118,8 @@ post_hook = 'touch ~/.config/zellij/config.kdl'
 input_path = '~/.config/matugen/templates/zellij/minimalist.kdl'
 output_path = '~/.config/zellij/layouts/minimalist.kdl'
 post_hook = 'touch ~/.config/zellij/config.kdl'
+
+[templates.lazygit]
+input_path = '~/.config/matugen/templates/lazygit/config.yml'
+output_path = '~/.config/lazygit/config.yml'
+

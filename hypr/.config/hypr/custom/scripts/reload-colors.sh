@@ -27,7 +27,7 @@ notify "Reloading colors" "Regenerating palette from current wallpaper…"
 # Benign post_hook failures (tmux/cava/nvim not running) print "Failed executing
 # command" and are deliberately not treated as errors.
 mkdir -p "$(dirname "$LOG")"
-"$SWITCHWALL" --noswitch >"$LOG" 2>&1
+SWITCHWALL_LOCKED=1 "$SWITCHWALL" --noswitch >"$LOG" 2>&1
 
 # "Error:" on its own line is matugen's abort marker; the useful detail is on the
 # next line ("0: Permission denied (os error 13)").

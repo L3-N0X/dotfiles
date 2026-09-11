@@ -1,7 +1,7 @@
 # ---- POWERLEVEL10K INSTANT PROMPT ---------------------------
 # Should stay close to the top of ~/.zshrc.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
 # ---- SYSTEM & THEME CONFIG ----------------------------------
@@ -12,34 +12,34 @@ source /usr/share/cachyos-zsh-config/cachyos-config.zsh
 
 # ---- PLUGIN MANAGER (ZINIT) ---------------------------------
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
-    print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
-    command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
-    command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git" && \
-    print -P "%F{33} %F{34}Installation successful.%f%b" || \
+  print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
+  command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
+  command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git" &&
+    print -P "%F{33} %F{34}Installation successful.%f%b" ||
     print -P "%F{160} The clone has failed.%f%b"
 fi
 
 source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
 autoload -Uz _zinit
-(( ${+_comps} )) && _comps[zinit]=_zinit
+((${+_comps})) && _comps[zinit]=_zinit
 
 # Load annexes
 zinit light-mode for \
-zdharma-continuum/zinit-annex-as-monitor \
-zdharma-continuum/zinit-annex-bin-gem-node \
-zdharma-continuum/zinit-annex-patch-dl \
-zdharma-continuum/zinit-annex-rust
+  zdharma-continuum/zinit-annex-as-monitor \
+  zdharma-continuum/zinit-annex-bin-gem-node \
+  zdharma-continuum/zinit-annex-patch-dl \
+  zdharma-continuum/zinit-annex-rust
 
 # Shell enhancements & syntax highlighting
 zinit light zsh-users/zsh-completions
 zinit cdreplay -q
+zinit light Aloxaf/fzf-tab
 zinit light zsh-users/zsh-autosuggestions
 zinit light zdharma-continuum/fast-syntax-highlighting
 
-
 # ---- ENVIRONMENT VARIABLES & PATHS --------------------------
-export EDITOR=helix
-export VISUAL=helix
+export EDITOR=nvim
+export VISUAL=nvim
 export PATH=$PATH:/home/lenox/.spicetify
 
 export PATH=$HOME/bin:$PATH
@@ -57,17 +57,17 @@ unsetopt CORRECT_ALL
 
 # ---- ZOXIDE -------------------------------------------------
 # Strip the 'zi' alias created by Zinit so it doesn't break Zoxide
-(( ${+aliases[zi]} )) && unalias zi
+((${+aliases[zi]})) && unalias zi
 
 eval "$(zoxide init zsh)"
 
 # ---- YAZI --------------------------------------------------
 function y() {
-    local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-    command yazi "$@" --cwd-file="$tmp"
-    IFS= read -r -d '' cwd < "$tmp"
-    [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
-    command rm -f -- "$tmp"
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd <"$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+  command rm -f -- "$tmp"
 }
 
 # ---- FZF CONFIGURATION --------------------------------------
@@ -78,6 +78,74 @@ export FZF_DEFAULT_COMMAND="fd --type f --strip-cwd-prefix --hidden --follow --e
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd --type d --strip-cwd-prefix --hidden --follow --exclude .git"
 
+# ---- FZF-TAB COMPLETION & STYLING ---------------------------
+# Disable default zsh completion menu to let fzf-tab take over
+zstyle ':completion:*' menu no
+
+# Minimal & clean styling (no enumeration dots, no loud grouping or rainbow colors)
+zstyle ':fzf-tab:*' prefix ''
+zstyle ':fzf-tab:*' show-group none
+zstyle ':fzf-tab:*' single-group ''
+zstyle ':fzf-tab:*' group-colors ''
+zstyle ':fzf-tab:*' default-color ''
+
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*:git-checkout:*' sort false
+
+# Inherit matugen theme/colors from FZF_DEFAULT_OPTS and set layout flags
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+zstyle ':fzf-tab:*' fzf-flags \
+  --preview-window='right:60%,border-left,wrap,<80(down:50%,border-top,wrap)' \
+  --bind='ctrl-/:change-preview-window(down,50%,border-top|hidden|)'
+
+# Continuous completion: accept directory and trigger next completion with '/'
+zstyle ':fzf-tab:*' continuous-trigger '/'
+
+# Optional: tmux popup support (uncomment if you prefer a floating popup in tmux)
+# zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
+# zstyle ':fzf-tab:tmux:*' popup-pad 3 0
+
+# Disable previews for command options and flags
+zstyle ':fzf-tab:complete:*:options' fzf-preview
+zstyle ':fzf-tab:complete:*:argument-1' fzf-preview
+
+# File & Directory previews (eza for directories, bat for syntax-highlighted files)
+zstyle ':fzf-tab:complete:*:*' fzf-preview '
+  if [[ -n $realpath ]]; then
+    if [[ -d $realpath ]]; then
+      eza -1 --icons=always --color=always --group-directories-first $realpath
+    elif [[ -f $realpath ]]; then
+      bat --color=always --style=numbers --line-range=:200 $realpath 2>/dev/null
+    fi
+  fi'
+
+# Directory-specific commands (cd, zoxide)
+zstyle ':fzf-tab:complete:(cd|__zoxide_z):*' fzf-preview \
+  'eza -1 --icons=always --color=always --group-directories-first $realpath'
+
+# Process previews for kill and ps
+zstyle ':completion:*:*:*:*:processes' command "ps -u $USER -o pid,user,comm -w -w"
+zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview \
+  'ps --pid=$word -o cmd --no-headers -w -w 2>/dev/null'
+zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-flags --preview-window=down:3:wrap
+
+# Environment variables preview
+zstyle ':fzf-tab:complete:(-command-|-parameter-|-brace-parameter-|export|unset|expand):*' \
+  fzf-preview 'echo ${(P)word}'
+
+# Git previews (diff for modified files, commit logs for branches/tags)
+zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview 'git diff --color=always $word'
+zstyle ':fzf-tab:complete:git-log:*' fzf-preview 'git log --color=always -1 $word'
+zstyle ':fzf-tab:complete:git-(checkout|switch):*' fzf-preview \
+  'git log --color=always -1 $word 2>/dev/null || git show --color=always $word 2>/dev/null'
+
+# Systemctl services status preview
+zstyle ':fzf-tab:complete:systemctl-*:*' fzf-preview 'SYSTEMD_COLORS=1 systemctl status $word 2>/dev/null'
+
+# Help & Manual previews (tldr and man)
+zstyle ':fzf-tab:complete:tldr:argument-1' fzf-preview 'tldr --color=always $word 2>/dev/null'
+zstyle ':fzf-tab:complete:(\\|*/|)man:*' fzf-preview 'man $word 2>/dev/null'
+
 # ---- KEYBINDINGS & MACROS -----------------------------------
 # Edit current command line in $EDITOR (Ctrl + E)
 autoload -Uz edit-command-line
@@ -86,43 +154,43 @@ bindkey '^E' edit-command-line
 
 # Sudo with Ctrl + S
 function prepend-sudo() {
-    if [[ $BUFFER != "sudo "* ]]; then
-        BUFFER="sudo $BUFFER"
-        CURSOR=$(( CURSOR + 5 ))
-    else
-        BUFFER="${BUFFER#sudo }"
-        CURSOR=$(( CURSOR - 5 ))
-    fi
+  if [[ $BUFFER != "sudo "* ]]; then
+    BUFFER="sudo $BUFFER"
+    CURSOR=$((CURSOR + 5))
+  else
+    BUFFER="${BUFFER#sudo }"
+    CURSOR=$((CURSOR - 5))
+  fi
 }
 zle -N prepend-sudo
 bindkey '^S' prepend-sudo
 
 function prepend-tldr() {
-    if [[ $BUFFER != "tldr "* ]]; then
-        BUFFER="tldr $BUFFER"
-        CURSOR=$(( CURSOR + 5 ))
-    else
-        BUFFER="${BUFFER#tldr }"
-        CURSOR=$(( CURSOR - 5 ))
-    fi
+  if [[ $BUFFER != "tldr "* ]]; then
+    BUFFER="tldr $BUFFER"
+    CURSOR=$((CURSOR + 5))
+  else
+    BUFFER="${BUFFER#tldr }"
+    CURSOR=$((CURSOR - 5))
+  fi
 }
 zle -N prepend-tldr
 bindkey '^T' prepend-tldr
 
 # git commit with Ctrl + X -> C
 make-git-commit-stub() {
-    LBUFFER+="git commit -m \""
-    RBUFFER="\""
-    zle redisplay
+  LBUFFER+="git commit -m \""
+  RBUFFER="\""
+  zle redisplay
 }
 zle -N make-git-commit-stub
 bindkey '^Xc' make-git-commit-stub
 
 # git acp with Ctrl + X -> A
 make-git-acp-stub() {
-    LBUFFER+="git acp \""
-    RBUFFER="\""
-    zle redisplay
+  LBUFFER+="git acp \""
+  RBUFFER="\""
+  zle redisplay
 }
 zle -N make-git-acp-stub
 bindkey '^Xa' make-git-acp-stub
@@ -140,15 +208,15 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 
 # Eza (Modern replacement for ls)
-if (( $+commands[eza] )); then
-    alias ls="eza --icons=always --color=always --group-directories-first"
-    alias la="eza --icons=always --color=always --group-directories-first -a"
-    alias ll="eza --icons=always --color=always --group-directories-first -la --git --header"
-    alias lt="eza --icons=always --color=always --group-directories-first --tree --level=2"
+if (($+commands[eza])); then
+  alias ls="eza --icons=always --color=always --group-directories-first"
+  alias la="eza --icons=always --color=always --group-directories-first -a"
+  alias ll="eza --icons=always --color=always --group-directories-first -la --git --header"
+  alias lt="eza --icons=always --color=always --group-directories-first --tree --level=2"
 else
-    alias ls="ls --color=auto"
-    alias la="ls -A"
-    alias ll="ls -la"
+  alias ls="ls --color=auto"
+  alias la="ls -A"
+  alias ll="ls -la"
 fi
 
 # helix
@@ -278,7 +346,7 @@ alias zed="zeditor"
 alias expo-tailscale='REACT_NATIVE_PACKAGER_HOSTNAME=$(tailscale ip -4) npx expo'
 
 # Config Upkeep & Dotfiles
-alias reload="source ~/.zshrc && echo 'Zsh config reloaded successfully!'"
+alias reload="exec zsh && echo 'Zsh config reloaded successfully!'"
 alias valac="nvim ~/.config/alacritty/alacritty.toml"
 alias vthem="nvim ~/.tmux.conf"
 alias stow="/usr/bin/stow --dir /home/lenox/dotfiles --target /home/lenox"
@@ -301,3 +369,13 @@ autoload -Uz compinit && compinit -C
 
 # ESP Rust toolchain (espup)
 [ -f "$HOME/export-esp.sh" ] && source "$HOME/export-esp.sh"
+
+## Herdr Shell Completions
+fpath=(~/.zfunc $fpath)
+autoload -Uz compinit
+compinit
+### Herdr shell hook for auto title
+for _f in ${HOME}/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.zsh(N); do
+  source $_f
+  break
+done

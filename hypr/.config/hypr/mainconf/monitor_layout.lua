@@ -16,8 +16,9 @@ return {
     -- Where each display sits relative to the anchor.
     -- One of "left", "right", "up", "down".
     side = {
-        ["desc:AOC 2475W MDMHAJA004705"]         = "left",
-        ["desc:Synaptics Inc Non-PnP 0x00BC614"] = "right",
+        ["desc:AOC 2475W MDMHAJA004705"]                          = "left",
+        ["desc:Ancor Communications Inc ASUS VS247 F8LMTF102366"] = "right",
+        ["desc:Synaptics Inc Non-PnP 0x00BC614"]                  = "right",
     },
 
     -- Zoom, i.e. Hyprland's `scale`. Higher means a bigger, less dense UI.
@@ -31,6 +32,8 @@ return {
 
     -- Rotation: 0 = normal, 1 = 90deg, 2 = 180deg, 3 = 270deg.
     transform = {
-        ["desc:AOC 2475W MDMHAJA004705"] = 0,
+        ["desc:AOC 2475W MDMHAJA004705"]                          = 0,
+        ["desc:Ancor Communications Inc ASUS VS247 F8LMTF102366"] = 0,
+        ["eDP-1"]                                                 = 0,
     },
 }

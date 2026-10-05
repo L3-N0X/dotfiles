@@ -72,3 +72,5 @@
 	amend = commit --amend --no-edit
 	acm = "!f() { git add -A && git commit -m \"$@\"; }; f"
 	unstage = reset HEAD --
+[pull]
+	rebase = true

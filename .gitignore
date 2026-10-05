@@ -7,3 +7,12 @@ hypr/.config/hypr/*.bak
 
 # gh CLI token
 gh/.config/gh/hosts.yml
+
+# matugen outputs that land inside stowed dirs (generated per host)
+nvim/.config/nvim/matugen.lua
+helix/.config/helix/themes/matugen.toml
+zellij/.config/zellij/layouts/minimalist.kdl
+
+# nix build results
+result
+result-*

@@ -1,21 +1,22 @@
+-- matugen.lua is generated per host (not tracked); fall back to a stock base16 theme
+local function source_matugen()
+    local matugen_path = vim.fn.stdpath("config") .. "/matugen.lua"
+    local file, err = io.open(matugen_path, "r")
+
+    if err ~= nil then
+        vim.cmd("colorscheme base16-default-dark")
+    else
+        io.close(file)
+        dofile(matugen_path)
+    end
+end
+
 return {
     {
         "RRethy/nvim-base16",
         lazy = false,    -- Load immediately on startup
         priority = 1000, -- Highest priority before other plugins
         config = function()
-            local function source_matugen()
-                local matugen_path = os.getenv("HOME") .. "/.config/nvim/matugen.lua"
-                local file, err = io.open(matugen_path, "r")
-
-                if err ~= nil then
-                    vim.cmd("colorscheme base16-default-dark")
-                else
-                    io.close(file)
-                    dofile(matugen_path)
-                end
-            end
-
             -- Run immediately on startup
             source_matugen()
 
@@ -36,10 +37,7 @@ return {
     {
         "LazyVim/LazyVim",
         opts = {
-            colorscheme = function()
-                local matugen_path = os.getenv("HOME") .. "/.config/nvim/matugen.lua"
-                dofile(matugen_path)
-            end,
+            colorscheme = source_matugen,
         },
     },
 }

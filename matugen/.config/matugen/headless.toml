@@ -1,0 +1,47 @@
+# Terminal-only subset of config.toml for headless hosts (no wallpaper, no
+# desktop apps). home-manager runs this with a per-host seed color:
+#   matugen color hex '#3f6836' -c ~/.config/matugen/headless.toml
+# Keep the templates in sync with config.toml.
+
+[config]
+version_check = false
+
+[templates.fzf]
+input_path = '~/.config/matugen/templates/fzf.sh'
+output_path = '~/.config/fzf/fzf-matugen.sh'
+
+[templates.tmux]
+input_path = '~/.config/matugen/templates/tmux/tmux.conf'
+output_path = '~/.config/tmux/matugen-colors.conf'
+
+[templates.herdr]
+input_path = '~/.config/matugen/templates/herdr/config.toml'
+output_path = '~/.config/herdr/config.toml'
+
+[templates.btop]
+input_path = '~/.config/matugen/templates/btop/matugen.theme'
+output_path = '~/.config/btop/themes/matugen.theme'
+
+[templates.helix]
+input_path = '~/.config/matugen/templates/helix/matugen.toml'
+output_path = '~/.config/helix/themes/matugen.toml'
+
+[templates.neovim]
+input_path = '~/.config/matugen/templates/neovim/matugen.lua'
+output_path = '~/.config/nvim/matugen.lua'
+
+[templates.yazi]
+input_path = '~/.config/matugen/templates/yazi/theme.toml'
+output_path = '~/.config/yazi/theme.toml'
+
+[templates.zellij]
+input_path = '~/.config/matugen/templates/zellij/matugen.kdl'
+output_path = '~/.config/zellij/themes/matugen.kdl'
+
+[templates.zellij-layout]
+input_path = '~/.config/matugen/templates/zellij/minimalist.kdl'
+output_path = '~/.config/zellij/layouts/minimalist.kdl'
+
+[templates.lazygit]
+input_path = '~/.config/matugen/templates/lazygit/config.yml'
+output_path = '~/.config/lazygit/config.yml'
